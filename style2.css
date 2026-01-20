@@ -1,0 +1,217 @@
+body {
+  font-family: sans-serif;
+  overflow: hidden;
+}
+
+main {
+  max-height: 100vh;
+  overflow: auto;
+  position: relative;
+  scroll-behavior: smooth;
+}
+
+header {
+  color: #ffffff;
+  font-family: "Croissant One", cursive;
+  font-size: 3rem;
+  text-shadow: -0.3rem 0.25rem #000000;
+  background-image: url("baloon.jpg");
+  background-position: 10% 45%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: 10rem;
+  position: relative;
+}
+
+header > div {
+  background-color: rgba(0, 0, 0, 0.5);
+  width: 100%;
+  height: 100%;
+  padding-left: 2rem;
+  display: flex;
+  align-items: center;
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  backdrop-filter: blur(4px);
+}
+
+header > div > span {
+  margin-left: 1rem;
+}
+
+nav {
+  background-color: #0f0f0f;
+  width: 100%;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: flex-end;
+  position: sticky;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+nav > a {
+  color: #ffffff;
+  font-family: "Luckiest Guy", cursive;
+  font-size: 1.2rem;
+  text-decoration: none;
+  padding: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  transition: filter 64ms ease-out;
+}
+
+nav > a:hover {
+  filter: drop-shadow(0 0 0.5rem #ffffff);
+}
+
+nav > a > span {
+  margin-left: 0.5rem;
+}
+
+nav > a::after {
+  content: "";
+  background-color: #ffffff;
+  width: 60%;
+  height: 0.2rem;
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 80%;
+  transform-origin: center;
+  transform: scaleX(0) translateX(-50%);
+  transition: transform 64ms ease-out;
+}
+
+main:has(#camping:target) > nav > a:first-child::after,
+main:not(:has(#camping:target)):not(:has(#running:target)):not(
+    :has(#travel:target)
+  ):not(:has(#about:target))
+  > nav
+  > a:first-child::after {
+  transform: scaleX(1) translateX(-50%);
+}
+
+main:has(#running:target) > nav > a:nth-child(2)::after {
+  transform: scaleX(1) translateX(-50%);
+}
+
+main:has(#travel:target) > nav > a:nth-child(3)::after {
+  transform: scaleX(1) translateX(-50%);
+}
+
+main:has(#about:target) > nav > a:last-child::after {
+  transform: scaleX(1) translateX(-50%);
+}
+
+section {
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: 100vh;
+}
+
+section > div {
+  background-color: rgba(0, 0, 0, 0.4);
+  width: 100%;
+  height: 100%;
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  box-sizing: border-box;
+  backdrop-filter: blur(8px);
+}
+
+section:nth-child(2n) > div {
+  align-items: flex-end;
+}
+
+section > div > h2 {
+  color: #ffffff;
+  font-family: "Paytone One", sans-serif;
+  font-size: 2.5rem;
+  margin: 0;
+  margin-bottom: 1.5rem;
+}
+
+section > div > h2 > span {
+  margin-left: 0.5rem;
+}
+
+section > div > span {
+  color: #ffffff;
+  font-family: "Montserrat", sans-serif;
+  margin-bottom: 1.5rem;
+}
+
+/* ------------------------------ */
+/*      🔥 Modern Button Row      */
+/* ------------------------------ */
+
+.button-row {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem; /* butonlar arası boşluk */
+  margin-top: 1rem;
+}
+
+/* 🔥 Glassmorphism Modern Buttons */
+.button-row button {
+  padding: 0.9rem 1.4rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 180ms ease;
+}
+
+.button-row button:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.button-row button:active {
+  transform: scale(0.97);
+}
+
+.giris {
+  color: white;
+  text-decoration: none;
+}
+
+/* ------------------------------ */
+
+section:nth-child(2n) > div > span {
+  text-align: right;
+}
+
+#camping {
+  background-image: url("camping.jpg");
+}
+
+#running {
+  background-image: url("running.jpg");
+}
+
+#travel {
+  background-image: url("travel.jpg");
+}
+
+#about {
+  background-image: url("campfire.jpg");
+}

@@ -1,0 +1,62 @@
+:root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e5e7eb;
+    --accent: #6366f1;
+}
+
+[data-theme="dark"] {
+    --bg: #0f172a;
+    --card: #020617;
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+    --border: #1e293b;
+    --accent: #22d3ee;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.card-modern {
+    background: var(--card);
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+}
+
+.text-muted-custom {
+    color: var(--muted);
+}
+
+.btn-soft {
+    background: var(--border);
+    color: var(--text);
+    border: none;
+}
+
+.btn-soft:hover {
+    opacity: 0.85;
+}
+
+.btn-accent {
+    background: linear-gradient(135deg, var(--accent), #6366f1);
+    color: #020617;
+    border: none;
+}
+
+.table-modern th,
+.table-modern td {
+    border-color: var(--border);
+}
+
+.badge-modern {
+    background: var(--border);
+    color: var(--accent);
+    padding: 6px 12px;
+    border-radius: 999px;
+}
